@@ -1,0 +1,16 @@
+services:
+  yt-mp3-api:
+    build: .
+    container_name: youtube-to-mp3-api
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env.example
+    environment:
+      - STORAGE_DIR=/app/storage
+    volumes:
+      - mp3_storage:/app/storage
+    restart: unless-stopped
+
+volumes:
+  mp3_storage:
