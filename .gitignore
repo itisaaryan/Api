@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+cookies.txt
+storage/
+*.mp3
+*.part
+
+.git/
+*.pyo
+*.log
+node_modules/

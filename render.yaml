@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: youtube-to-mp3-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: mp3-storage
+      mountPath: /var/data/storage
+      sizeGB: 10
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: STORAGE_DIR
+        value: /var/data/storage
+      - key: YTDLP_JS_RUNTIME
+        value: auto
+      - key: MAX_STORAGE_MB
+        value: "8192"
+      - key: FILE_TTL_SECONDS
+        value: "0"
+      - key: JOB_TTL_SECONDS
+        value: "604800"
+      - key: ENABLE_CACHE
+        value: "true"
+      - key: MAX_CONCURRENT_JOBS
+        value: "3"
+      - key: MAX_BATCH_SIZE
+        value: "10"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
+      # For YouTube bot/player-response protection on Render cloud IPs, set ONE of:
+      # 1) Render Secret File at /etc/secrets/cookies.txt (recommended - auto-detected)
+      # 2) YTDLP_COOKIES_B64 env var (base64 of Netscape cookies.txt)
+      # 3) YTDLP_PROXY env var (authorized proxy URL)
+      # - key: YTDLP_COOKIES_B64
+      #   sync: false
+      # - key: YTDLP_PROXY
+      #   sync: false
+      # - key: YTDLP_EXTRACTOR_ARGS
+      #   sync: false
+      # - key: API_KEYS
+      #   sync: false

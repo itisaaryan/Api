@@ -1,0 +1,11 @@
+# Netscape HTTP Cookie File
+# IMPORTANT: Never commit real personal session cookies to a PUBLIC GitHub repository.
+# Rename a real exported cookies file to `cookies.txt` ONLY inside a PRIVATE repo,
+# or upload it on Render as a Secret File at `/etc/secrets/cookies.txt`,
+# or set `YTDLP_COOKIES_B64` in Render Environment Variables (`base64 -w 0 cookies.txt`).
+#
+# How to export Netscape cookies.txt:
+# 1. Open YouTube in Chrome/Firefox (preferably a dedicated/throwaway Google account).
+# 2. Export cookies in Netscape format using "Get cookies.txt LOCALLY".
+# 3. Replace this template with your real exported Netscape cookie rows:
+# .youtube.com	TRUE	/	TRUE	1799999999	PREF	tz=UTC
